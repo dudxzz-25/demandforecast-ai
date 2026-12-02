@@ -1,3 +1,37 @@
+# DemandForecast AI — Product Demand Forecasting
+
+[![CI](https://github.com/dudxzz-25/demandforecast-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/dudxzz-25/demandforecast-ai/actions/workflows/ci.yml)
+
+Compare statistical baselines and supervised machine learning to anticipate monthly product demand.
+
+**Business use case:** Inventory planning, replenishment analysis and demand visibility.
+
+## What is implemented
+
+Time-based features, promotion indicators, three historical lags and a three-period moving average; linear regression and random forest compared against a moving-average baseline using MAE and RMSE.
+
+**Stack:** Python, Pandas, scikit-learn, SQLite, SQL.
+
+## Run locally
+
+From the repository root, with an activated Python virtual environment:
+
+```bash
+pip install -r requirements.txt
+python scripts/generate_data.py
+python src/forecast.py
+python -m unittest discover -s tests -v
+```
+
+
+**Scope and limitations:** The temporal test uses observed prior demand; this is not a validated multi-month recursive production forecast. Synthetic demonstration data.
+
+[Leia a documentação em português](#português-brasil)
+
+---
+
+## Português (Brasil)
+
 # DemandForecast AI
 
 <p align="center">
