@@ -98,3 +98,7 @@ O projeto não utiliza modelos específicos de séries temporais, intervalos de 
 Desenvolvido por **Eduardo de Toledo Dias**.
 
 [Portfólio](https://dudxzz-25.github.io/portfolio-web/) · [GitHub](https://github.com/dudxzz-25) · [LinkedIn](https://www.linkedin.com/in/eduardo-de-toledo-dias-880b9834b/)
+
+## Qualidade e limitações operacionais
+
+As features de lag são calculadas por produto com valores anteriores. A avaliação usa valores reais dos meses anteriores dentro do período de teste: representa previsão de um passo com histórico atualizado, não previsão recursiva de oito meses. Faça backtesting temporal antes de decisões de estoque.

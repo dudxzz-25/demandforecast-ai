@@ -13,6 +13,8 @@ FEATURES=["product_id","month_number","time_index","promotion","lag_1","lag_2","
 
 def feature_engineering(df):
     x=df.copy(); x["month"]=pd.to_datetime(x["month"]); x=x.sort_values(["product_id","month"])
+    if x.duplicated(["product_id", "month"]).any():
+        raise ValueError("Produto/mês duplicado na série de demanda.")
     x["month_number"]=x["month"].dt.month
     x["time_index"]=(x["month"].dt.year-x["month"].dt.year.min())*12+x["month"].dt.month
     g=x.groupby("product_id")["demand"]
@@ -24,6 +26,8 @@ def feature_engineering(df):
 def evaluate_models(df):
     cutoff=df["month"].max()-pd.DateOffset(months=8)
     train=df[df["month"]<=cutoff]; test=df[df["month"]>cutoff].copy()
+    if train.empty or test.empty:
+        raise ValueError("Histórico insuficiente para a divisão temporal.")
     baseline=test["rolling_3"]
     models={"linear_regression":LinearRegression(),"random_forest":RandomForestRegressor(n_estimators=250,max_depth=8,random_state=42,n_jobs=-1)}
     metrics=[]; predictions={"moving_average_3":baseline.values}
